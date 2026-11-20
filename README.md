@@ -1,26 +1,38 @@
-````markdown
-# Tiktok Signer
+Bence bu sefer klasik, düz README yerine daha profesyonel bir GitHub görünümü kullanalım. Koyu temayla uyumlu, düzenli başlıklar, tablolar, özellik bölümleri ve kod örnekleri. Tamamı İngilizce.
 
-TikTok API isteklerinde kullanılan imza algoritmalarını oluşturmak ve şifrelenmiş verileri çözümlemek için geliştirilmiş Python projesi.
+Aşağıdakini doğrudan `README.md` dosyana yapıştırabilirsin.
+
+# TikTok Signer
+
+**A Python toolkit for TikTok signature generation and data decoding.**
+
+Generate signature headers, work with TikTok request parameters, and decode encrypted Argus and Ladon data.
+
+---
 
 ## Features
 
-- X-Gorgon Signature
-- X-Argus Signature
-- X-Ladon Signature
-- X-Khronos Timestamp
-- X-SS-Stub Generation
-- X-SS-Req-Ticket Generation
-- TikTok User-Agent Generation
-- Argus Decoder
-- Protobuf Decoder
-- Ladon Decoder
+| Component | Description |
+|:---|:---|
+| X-Gorgon | Request signature generation |
+| X-Argus | Argus signature generation |
+| X-Ladon | Ladon signature generation |
+| X-Khronos | Timestamp generation |
+| X-SS-Stub | Payload hash generation |
+| X-SS-Req-Ticket | Request ticket generation |
+| User-Agent | TikTok User-Agent generation |
+| Argus Decoder | Argus data decryption and Protobuf parsing |
+| Ladon Decoder | Ladon data decryption |
+
+---
 
 ## Project Structure
 
 ```text
-İTiktok/
+TikTok-Signer/
+│
 ├── Signer.py
+│
 ├── libs/
 │   ├── Argus.py
 │   ├── Gorgon.py
@@ -33,29 +45,35 @@ TikTok API isteklerinde kullanılan imza algoritmalarını oluşturmak ve şifre
 │   ├── Ticket.py
 │   ├── User_Agent.py
 │   └── __init__.py
+│
 └── decrypt/
     ├── Argus-Decrypt.py
     ├── Ladon-decrypt.py
+    │
     └── libs/
         ├── Protobuf.py
         └── Simon.py
-````
+```
 
-### Installation
+---
 
-Requirements:
+## Installation
 
-* Python 3.9+
+**Requirements**
+- Python 3.9+
+- PyCryptodome
 
-* PyCryptodome
-
-Install dependencies:
+Install the required dependency:
 
 ```bash
 python -m pip install pycryptodome
 ```
 
-### Usage
+---
+
+## Usage
+
+### Signature Generation
 
 Run the signer:
 
@@ -63,7 +81,9 @@ Run the signer:
 python Signer.py
 ```
 
-### Using as a Module
+### Python Integration
+
+Import the `Sign` function:
 
 ```python
 from Signer import Sign
@@ -75,7 +95,7 @@ params = {
     "version_name": "47.7.3",
     "os_version": "12",
     "language": "tr",
-    "device_type": "Android"
+    "device_type": "zeus"
 }
 
 payload = "request_body"
@@ -88,32 +108,68 @@ headers = Sign(
 print(headers)
 ```
 
-### Decoder
+### Custom Parameters
 
-Argus Decoder
+The `Sign()` function supports additional configuration:
+
+| Parameter | Default |
+|:---|:---|
+| `license_id` | `2142840551` |
+| `aid` | `1233` |
+| `sdk_version_str` | `v05.03.04-ov-android` |
+| `sdk_version` | `168167488` |
+| `platform` | `0` |
+| `unix` | Current Unix timestamp |
+| `sec_device_id` | Randomly generated |
+
+---
+
+## Decoders
+
+### Argus Decoder
+
+Decrypt Argus data and extract its Protobuf fields.
 
 ```bash
 python decrypt/Argus-Decrypt.py
 ```
 
-Decodes X-Argus data and displays the decrypted Protobuf fields.
+The decoder provides:
+- Decrypted Protobuf bytes
+- Hexadecimal representation
+- Parsed Protobuf fields
+- JSON-formatted output
 
-Ladon Decoder
+### Ladon Decoder
+
+Decrypt Ladon data and extract its internal values.
 
 ```bash
 python decrypt/Ladon-decrypt.py
 ```
 
-Decodes X-Ladon data and extracts its internal values.
+---
 
-### Notes
+## Compatibility
 
-* Signature outputs depend on request parameters, payload, timestamps and application version.
+Signature generation depends on request parameters, payload data, timestamps, and application version information.
 
-* Algorithm compatibility may change with TikTok updates.
+Algorithm changes in future TikTok releases may affect compatibility.
 
-* Use this project for educational, research and authorized testing purposes.
+---
 
-### License
+## Disclaimer
 
-No license specified.
+This project is intended for educational purposes, protocol research, and authorized testing only.
+
+Use responsibly and comply with applicable terms and policies.
+
+---
+
+<p align="center">
+  <b>TikTok Signer</b>
+  <br>
+  Python-based signature generation & decoding toolkit.
+</p>
+
+Tasarım tercihim: Gereksiz emoji, devasa banner ve anlamsız rozetler kullanmadım. GitHub'da daha ciddi ve profesyonel görünür.
